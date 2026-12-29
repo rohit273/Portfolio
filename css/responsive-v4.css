@@ -193,3 +193,113 @@ a, button { touch-action: manipulation; }
 #certificates-section + h2 { display: none !important; }
 #services-section > .container > .row > [class*="col-"] h1,
 #services-section > .container > .row > [class*="col-"] h2 { margin: 0 auto 14px !important; line-height: 1.15 !important; }
+
+/* V5 visual refinements requested after reviewing the live screenshots. */
+.heading-section h1.big {
+  top: -4px !important;
+  opacity: .075 !important;
+}
+.heading-section h2 {
+  margin-top: 24px !important;
+  margin-bottom: 14px !important;
+}
+.heading-section p {
+  margin-top: 18px !important;
+  margin-bottom: 28px !important;
+}
+
+/* Ten social links: exactly five icons per row on desktop/tablet. */
+#home-section .ftco-footer-social,
+.ftco-footer .ftco-footer-social {
+  display: grid !important;
+  grid-template-columns: repeat(5, 44px);
+  grid-auto-rows: 44px;
+  align-items: center;
+  justify-content: start;
+  gap: 12px;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 26px !important;
+  padding: 0 !important;
+}
+#home-section .ftco-footer-social > br,
+.ftco-footer .ftco-footer-social > br { display: none !important; }
+#home-section .ftco-footer-social > li,
+.ftco-footer .ftco-footer-social > li {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 44px !important;
+  min-width: 44px;
+  height: 44px;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#home-section .ftco-footer-social > li > a,
+.ftco-footer .ftco-footer-social > li > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+}
+#home-section .ftco-footer-social > li > a span,
+.ftco-footer .ftco-footer-social > li > a span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px !important;
+  height: 36px;
+}
+#home-section .ftco-footer-social img,
+.ftco-footer .ftco-footer-social img {
+  display: block;
+  width: 30px !important;
+  height: 30px !important;
+  max-width: 30px;
+  object-fit: contain;
+}
+
+/* Keep the copyright as the final, visually separated footer line. */
+.ftco-footer { padding-bottom: 34px !important; }
+.ftco-footer .container > .row:last-child {
+  margin-top: 46px !important;
+  padding-top: 18px !important;
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+.ftco-footer .container > .row:last-child p {
+  margin: 0 !important;
+  padding: 0 12px 8px;
+  line-height: 1.6;
+}
+
+@media (max-width: 991.98px) {
+  #home-section .ftco-footer-social { justify-content: center; margin-inline: auto !important; }
+  .ftco-footer .ftco-footer-social { justify-content: start; }
+  .heading-section h2 { margin-top: 20px !important; }
+}
+@media (max-width: 575.98px) {
+  #home-section .ftco-footer-social,
+  .ftco-footer .ftco-footer-social {
+    grid-template-columns: repeat(5, 40px);
+    grid-auto-rows: 40px;
+    gap: 8px;
+  }
+  #home-section .ftco-footer-social > li,
+  .ftco-footer .ftco-footer-social > li,
+  #home-section .ftco-footer-social > li > a,
+  .ftco-footer .ftco-footer-social > li > a { width: 40px !important; min-width: 40px; height: 40px; }
+  #home-section .ftco-footer-social > li > a span,
+  .ftco-footer .ftco-footer-social > li > a span { width: 34px !important; height: 34px; }
+  #home-section .ftco-footer-social img,
+  .ftco-footer .ftco-footer-social img { width: 28px !important; height: 28px !important; }
+  .ftco-footer .container > .row:last-child { margin-top: 32px !important; }
+}
+/* Footer row has an explicit class in V5; avoid spacer elements for positioning. */
+.ftco-footer .container > .copyright-row {
+  margin-top: 46px !important;
+  padding-top: 18px !important;
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+.ftco-footer .copyright-row p { margin: 0 !important; padding: 0 12px 8px; }
