@@ -1,0 +1,188 @@
+/* Responsive repair v3 — layout corrections for real device widths.
+   Loaded after the original theme and previous responsive overrides. */
+:root { color-scheme: dark; }
+html { scroll-padding-top: 90px; }
+html, body { width: 100%; max-width: 100%; }
+body { overflow-x: hidden; }
+*, *::before, *::after { box-sizing: border-box; }
+img, picture, video, iframe, svg { max-width: 100%; }
+img { height: auto; }
+.container { width: min(100% - 40px, 1320px); max-width: 1320px; }
+.ftco-section { overflow: clip; }
+
+/* NAVIGATION — compact single row on wide desktop, collapsible below 1400px. */
+#ftco-navbar { width: 100%; padding: 12px 0; z-index: 1050; }
+#ftco-navbar > .container { display: flex; align-items: center; flex-wrap: nowrap; gap: 22px; }
+#ftco-navbar .navbar-brand { flex: 0 0 auto; white-space: nowrap; margin-right: auto; }
+#ftco-navbar .navbar-toggler { flex: 0 0 auto; border: 1px solid rgba(255,255,255,.45); color: #fff; padding: 8px 12px; }
+#ftco-navbar .navbar-nav { display: flex; align-items: center; flex-wrap: nowrap; gap: clamp(2px, .45vw, 8px); }
+#ftco-navbar .navbar-nav .nav-item { flex: 0 0 auto; }
+#ftco-navbar .navbar-nav .nav-link { display: block; white-space: nowrap; font-size: clamp(12px, .88vw, 15px); line-height: 1.3; padding: 10px clamp(5px, .55vw, 10px); }
+@media (min-width: 1400px) {
+  #ftco-navbar .navbar-toggler { display: none !important; }
+  #ftco-navbar .navbar-collapse { display: flex !important; flex-basis: auto !important; }
+}
+@media (max-width: 1399.98px) {
+  #ftco-navbar > .container { flex-wrap: wrap; }
+  #ftco-navbar .navbar-toggler { display: inline-flex !important; align-items: center; margin-left: auto; }
+  #ftco-navbar .navbar-collapse { display: none !important; flex-basis: 100%; width: 100%; }
+  #ftco-navbar .navbar-collapse.show { display: block !important; }
+  #ftco-navbar .navbar-collapse.collapsing { display: block !important; height: auto !important; }
+  #ftco-navbar .navbar-nav { display: flex; flex-direction: column; align-items: stretch; gap: 0; width: 100%; padding: 8px 0 12px; }
+  #ftco-navbar .navbar-nav .nav-link { padding: 10px 4px; font-size: 15px; white-space: normal; }
+}
+
+/* HERO — override the theme's 1200px absolutely-positioned text layer.
+   The two slides now use a genuine two-column grid with independent columns. */
+#home-section, #home-section .home-slider, #home-section .slider-item { height: auto !important; min-height: 0 !important; }
+#home-section .owl-stage-outer, #home-section .owl-stage, #home-section .owl-item { height: auto !important; }
+#home-section .owl-item .slider-item { min-height: 0 !important; }
+.owl-carousel.home-slider .slider-item .slider-text,
+#home-section .slider-text {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+  align-items: center !important;
+  justify-content: initial !important;
+  column-gap: clamp(28px, 4vw, 64px);
+  width: 100%;
+  max-width: 1320px;
+  min-height: clamp(620px, 78svh, 820px) !important;
+  height: auto !important;
+  margin-inline: auto;
+  padding: 130px 24px 76px;
+}
+.owl-carousel.home-slider .slider-item .slider-text .one-forth,
+#home-section .slider-text .one-forth,
+#home-section .slider-text .hero-copy {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  order: 1;
+  z-index: 2 !important;
+}
+.owl-carousel.home-slider .slider-item .slider-text .one-forth .text,
+#home-section .slider-text .one-forth .text {
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  overflow-wrap: break-word;
+}
+.owl-carousel.home-slider .slider-item .slider-text .one-third,
+#home-section .slider-text .one-third,
+#home-section .slider-text .hero-image {
+  position: relative !important;
+  inset: auto !important;
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: clamp(390px, 38vw, 590px) !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  order: 2;
+  z-index: 1 !important;
+  background-position: center 35% !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+#home-section .slider-text .text > br { display: none; }
+#home-section .slider-text .subheading { display: inline-block; margin-bottom: 16px; }
+#home-section .slider-text h1 { max-width: 100%; font-size: clamp(42px, 4.15vw, 66px) !important; line-height: 1.08 !important; letter-spacing: -.035em; overflow-wrap: normal; }
+#home-section .slider-text h1 span { overflow-wrap: anywhere; }
+#home-section .slider-text h2,
+#home-section .slider-text .hero-subtitle { max-width: 650px; font-size: clamp(18px, 1.55vw, 25px) !important; line-height: 1.45 !important; overflow-wrap: break-word; }
+#home-section .slider-text .hero-subtitle { margin: 18px 0 0; color: #fff; text-align: left; }
+#home-section .slider-text p { max-width: 100%; }
+#home-section .ftco-footer-social { display: flex; flex-wrap: wrap; gap: 12px; margin-left: 0 !important; padding-left: 0 !important; }
+#home-section .ftco-footer-social li { margin: 0 !important; }
+#home-section .owl-dots { position: relative; margin-top: -35px; z-index: 4; }
+
+/* About image — remove old fixed-position image placement. */
+.ftco-about .img-about { position: relative; min-height: 420px; width: 100%; overflow: hidden; }
+.ftco-about .img-about > .img,
+.ftco-about .img-about .img[style*="background-image"] { position: relative !important; inset: auto !important; display: block; width: 100% !important; max-width: 100%; height: clamp(360px, 42vw, 560px) !important; margin: 0 !important; background-position: center !important; background-size: cover !important; }
+
+/* Headings with legacy inline 70–100px sizes. */
+#certificates-section, #services-section,
+.ftco-section .heading-section h1.big,
+.ftco-section .heading-section h2,
+.ftco-project .heading-section h1,
+.ftco-project .heading-section h2 { max-width: 100%; overflow-wrap: anywhere; }
+#certificates-section { font-size: clamp(34px, 4.5vw, 64px) !important; line-height: 1.15; margin: 30px auto 12px; padding-inline: 16px; }
+#certificates-section + h2 { font-size: clamp(34px, 5vw, 72px) !important; margin: -8px 0 12px !important; line-height: 1.1; }
+.ftco-section .heading-section h1.big { font-size: clamp(36px, 5.8vw, 78px) !important; line-height: 1.08; margin: 0 0 8px !important; }
+.ftco-section .heading-section h2 { font-size: clamp(30px, 4.2vw, 58px) !important; line-height: 1.12; margin: 0 0 18px !important; }
+.ftco-section .heading-section p { max-width: 900px; margin: 18px auto 28px !important; padding-inline: 12px; font-size: clamp(16px, 1.5vw, 22px) !important; line-height: 1.55; }
+
+/* Certificates: fluid grid, preserve full certificate aspect ratios. */
+.certificate { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: clamp(12px, 1.7vw, 24px); width: min(100% - 32px, 1240px) !important; height: auto !important; margin: 28px auto !important; padding: clamp(12px, 2vw, 24px); }
+.certificate br { display: none !important; }
+.certificate span { display: block; min-width: 0; }
+.certificate img { display: block; width: 100% !important; height: auto !important; max-height: 240px; object-fit: contain; margin: auto; }
+
+/* Projects and blog cards used hard-coded 540/550px inline dimensions. */
+.ftco-project .container > .row[style*="justify-content: center"] { display: flex; flex-wrap: wrap; align-items: stretch; gap: clamp(18px, 2vw, 30px); }
+.ftco-project .container > .row[style*="justify-content: center"] > div[style*="width: 550px"],
+.ftco-project .container > .row[style*="justify-content: center"] > div[style*="width: 540px"] { flex: 1 1 calc(50% - 30px); width: auto !important; min-width: 0; max-width: 560px; height: auto !important; margin: 0 !important; }
+.ftco-project .container > .row[style*="justify-content: center"] > div[style*="width: 550px"] img,
+.ftco-project .container > .row[style*="justify-content: center"] > div[style*="width: 540px"] img { display: block; width: 100% !important; height: auto !important; max-height: 340px; object-fit: contain; margin: 0 auto 10px; }
+.ftco-project .container > .row[style*="justify-content: center"] > br { display: none; }
+
+/* Contact form and footer: avoid fixed-width overflow. */
+#contact-formbar .row, #contact-formbar [class*="col-"] { min-width: 0; }
+#contact-formbar .contact-form { width: 100%; max-width: 100%; }
+#contact-formbar input, #contact-formbar textarea { width: 100%; max-width: 100%; }
+#contact-formbar .form-status { margin: 0 0 16px; font-weight: 600; }
+#contact-formbar .form-status:empty { display: none; }
+.ftco-footer, .ftco-footer .container, .ftco-footer .row { height: auto !important; max-width: 100%; }
+.ftco-footer [style*="margin-left: -130px"] { margin-left: 0 !important; }
+.ftco-footer [style*="margin-top: 110px"] { margin-top: 24px !important; }
+
+/* Tablet and mobile layouts. */
+@media (max-width: 991.98px) {
+  .container { width: min(100% - 32px, 760px); }
+  #home-section .slider-text,
+  .owl-carousel.home-slider .slider-item .slider-text { grid-template-columns: minmax(0, 1fr); row-gap: 26px; min-height: 0 !important; padding: 110px 20px 68px; text-align: center; }
+  #home-section .slider-text .one-forth { justify-content: center; }
+  #home-section .slider-text .one-forth .text { text-align: center; }
+  #home-section .slider-text .hero-image,
+  #home-section .slider-text .one-third { width: min(100%, 520px) !important; height: clamp(300px, 62vw, 470px) !important; margin-inline: auto !important; }
+  #home-section .slider-text .hero-subtitle { margin-inline: auto; text-align: center; }
+  #home-section .ftco-footer-social { justify-content: center; }
+  .certificate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ftco-project .container > .row[style*="justify-content: center"] > div[style*="width: 550px"],
+  .ftco-project .container > .row[style*="justify-content: center"] > div[style*="width: 540px"] { flex-basis: calc(50% - 18px); }
+}
+@media (max-width: 767.98px) {
+  .container { width: min(100% - 28px, 560px); padding-left: 0; padding-right: 0; }
+  .ftco-section { padding: 4rem 0; }
+  #home-section .slider-text,
+  .owl-carousel.home-slider .slider-item .slider-text { padding: 100px 14px 58px; row-gap: 22px; }
+  #home-section .slider-text h1 { font-size: clamp(36px, 10vw, 52px) !important; }
+  #home-section .slider-text h2, #home-section .slider-text .hero-subtitle { font-size: 18px !important; }
+  #home-section .slider-text .hero-image,
+  #home-section .slider-text .one-third { width: min(100%, 390px) !important; height: clamp(270px, 82vw, 390px) !important; }
+  .certificate { grid-template-columns: repeat(2, minmax(0, 1fr)); width: calc(100% - 24px) !important; }
+  .certificate img { max-height: 190px; }
+  .ftco-project .container > .row[style*="justify-content: center"] > div[style*="width: 550px"],
+  .ftco-project .container > .row[style*="justify-content: center"] > div[style*="width: 540px"] { flex-basis: 100%; max-width: 100%; }
+  #contact-formbar .contact-form { padding: 20px !important; }
+  #contact-formbar .contact-info > div { margin-bottom: 16px; }
+}
+@media (max-width: 420px) {
+  .certificate { grid-template-columns: 1fr; }
+  .certificate img { max-height: 250px; }
+  #home-section .slider-text h1 { font-size: 36px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
