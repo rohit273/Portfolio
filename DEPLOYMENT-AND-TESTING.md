@@ -1,30 +1,44 @@
-# Portfolio repair notes
+# Deployment and testing — Version 4
 
-## What was changed
-- Added responsive CSS overrides for desktop, laptop, tablet and mobile layouts.
-- Removed the old dead 000webhost PHP form endpoint.
-- Added client-side validation and an accessible send-status message.
-- Added a Cloudflare Pages Function at `functions/api/contact.js`.
-- Converted portfolio animated GIFs to animated WebP, resized to a maximum width of 960px and reduced frame rate to 12fps. Original GIFs remain in `images/` as fallbacks/reference files; HTML now uses the WebP versions.
-- Added native lazy loading to below-the-fold images and asynchronous image decoding.
-- Corrected telephone and email links.
+## Cloudflare Pages build settings
+- Production branch: `main`
+- Framework preset: `None`
+- Build command: blank
+- Build output directory: `.`
 
-## Important: finish contact-form setup before deployment
-The form uses Cloudflare Pages Functions and Resend to deliver email.
+## GitHub update
+1. Back up the current repository.
+2. Replace the repository contents with the contents of this `Portfolio-main` folder (keep the `functions/` folder at the repository root).
+3. Commit and push to `main`.
+4. Wait for Cloudflare Pages to deploy the new commit.
 
-1. Deploy this project as a **Cloudflare Pages** project (not a plain static bucket). Keep the `functions/` folder at the project root.
-2. Create/verify a Resend account and verify `rohitray.com.np` as a sending domain in Resend.
-3. In Cloudflare Dashboard → Workers & Pages → your Pages project → Settings → Variables and Secrets, add:
-   - Name: `RESEND_API_KEY`
-   - Value: your Resend API key
-   - Mark it as a secret.
-4. Redeploy the Pages project.
-5. Test the contact form using an email address you can access. Check the Resend logs if delivery fails.
+## Contact form
+1. Verify `rohitray.com.np` as a sending domain in Resend.
+2. Add `RESEND_API_KEY` as an encrypted secret in Cloudflare Pages > Settings > Variables and Secrets.
+3. Redeploy after saving the secret.
+4. Send a test message from the live site and confirm it arrives at `mail@rohitray.com.np`.
+5. If the API returns 503, the secret is missing. If it returns 502, check Resend domain verification and API logs.
 
-The configured sender is `contact@rohitray.com.np`; messages are delivered to `mail@rohitray.com.np`, and replies go to the visitor's submitted email address. If those mailboxes are not configured/verified, update the addresses in `functions/api/contact.js` before deploying.
+## Responsive testing
+Use Chrome DevTools > Toggle device toolbar and test:
+- 320 x 740
+- 375 x 812
+- 430 x 932
+- 768 x 1024
+- 1024 x 768
+- 1280 x 800
+- 1366 x 768
+- 1440 x 900
+- 1920 x 1080
 
-## Hosting compatibility
-If the existing Cloudflare setup is only Cloudflare DNS/proxy in front of GitHub Pages, the static HTML/CSS/WebP changes work there, but the `functions/` endpoint will not execute on GitHub Pages. In that case, move deployment to Cloudflare Pages or connect a separate backend endpoint. Do not expose the Resend API key in browser JavaScript.
+Also test at browser zoom 100%. Zoom is a user accessibility setting and should not be overridden by the site.
 
-## Validation
-The contact endpoint cannot send real mail until the Resend domain and Cloudflare secret are configured. After deployment, test at desktop and mobile widths and submit a real test message.
+## Performance testing
+In Chrome DevTools > Lighthouse, run Performance for mobile and desktop. Compare:
+- LCP (Largest Contentful Paint)
+- CLS (Cumulative Layout Shift)
+- INP (Interaction to Next Paint)
+- Total transferred bytes
+- Image and font requests
+
+The source package includes smaller animated WebP assets and responsive image loading, but final scores depend on the live network, browser cache, Cloudflare edge, and third-party services.

@@ -6,15 +6,7 @@
 (function($) {
 
 	"use strict";
-
-	$(window).stellar({
-    responsive: true,
-    parallaxBackgrounds: true,
-    parallaxElements: true,
-    horizontalScrolling: false,
-    hideDistantElements: false,
-    scrollProperty: 'scroll'
-  });
+	// Parallax disabled: keeps responsive sections stable and avoids scroll-time layout work.
 
 
 	var fullHeight = function() {
@@ -38,7 +30,7 @@
 	loader();
 
 	// Scrollax
-   $.Scrollax();
+   // Scrollax disabled to prevent legacy data-scrollax transforms from shifting responsive content.
 
 
 
@@ -76,6 +68,9 @@
 	    }, 500, function() {
 	    	// window.location.hash = href;
 	    });
+            if ($('#ftco-nav').hasClass('show')) {
+                $('#ftco-nav').collapse('hide');
+            }
 		});
 
 	};
@@ -85,25 +80,22 @@
 
 	var carousel = function() {
 		$('.home-slider').owlCarousel({
-	    loop:true,
+	    loop: true,
 	    autoplay: true,
-	    margin:0,
-	    animateOut: 'fadeOut',
-	    animateIn: 'fadeIn',
-	    nav:false,
-	    autoplayHoverPause: false,
+	    autoplayTimeout: 8000,
+	    autoplaySpeed: 700,
+	    smartSpeed: 700,
+	    margin: 0,
+	    animateOut: false,
+	    animateIn: false,
+	    nav: false,
+	    dots: true,
+	    autoplayHoverPause: true,
 	    items: 1,
-	    navText : ["<span class='ion-md-arrow-back'></span>","<span class='ion-chevron-right'></span>"],
-	    responsive:{
-	      0:{
-	        items:1
-	      },
-	      600:{
-	        items:1
-	      },
-	      1000:{
-	        items:1
-	      }
+	    responsive: {
+	      0: { items: 1 },
+	      600: { items: 1 },
+	      1000: { items: 1 }
 	    }
 		});
 	};
@@ -185,7 +177,7 @@
 				$('.number').each(function(){
 					var $this = $(this),
 						num = $this.data('number');
-						console.log(num);
+
 					$this.animateNumber(
 					  {
 					    number: num,

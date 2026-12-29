@@ -1,31 +1,52 @@
-const ALLOWED_ORIGINS = new Set([
-  "https://rohitray.com.np",
-  "https://www.rohitray.com.np"
-]);
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff"
+    }
+  });
+}
 
-export async function onRequestOptions({ request }) {
+function sameOrigin(request) {
   const origin = request.headers.get("Origin");
-  if (origin && !ALLOWED_ORIGINS.has(origin)) {
-    return new Response(null, { status: 403 });
+  if (!origin) return true;
+  try {
+    return new URL(origin).origin === new URL(request.url).origin;
+  } catch {
+    return false;
   }
-  return new Response(null, { status: 204 });
 }
 
 export async function onRequestPost({ request, env }) {
-  const json = (data, status = 200) => new Response(JSON.stringify(data), {
-    status,
-    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
-  });
+  // This endpoint is called by the same-origin portfolio form. Comparing the
+  // request origin to the actual deployment host also supports pages.dev previews.
+  if (!sameOrigin(request)) return json({ error: "Cross-origin request blocked." }, 403);
 
-  const origin = request.headers.get("Origin");
-  if (origin && !ALLOWED_ORIGINS.has(origin)) return json({ error: "Request not allowed." }, 403);
-  if (!env.RESEND_API_KEY) return json({ error: "Contact service is not configured yet." }, 503);
+  const contentType = request.headers.get("Content-Type") || "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return json({ error: "Unsupported request format." }, 415);
+  }
+
+  const contentLength = Number(request.headers.get("Content-Length") || 0);
+  if (contentLength > 12_000) return json({ error: "Message is too large." }, 413);
+
+  if (!env.RESEND_API_KEY) {
+    return json({
+      error: "The contact service is not configured yet. Please email mail@rohitray.com.np directly."
+    }, 503);
+  }
 
   let data;
-  try { data = await request.json(); } catch { return json({ error: "Invalid request." }, 400); }
+  try {
+    data = await request.json();
+  } catch {
+    return json({ error: "Invalid request. Please refresh the page and try again." }, 400);
+  }
 
-  // Honeypot field: silently accept bot submissions without sending email.
-  if (data.website) return json({ success: true });
+  // Hidden honeypot field: automated submissions are silently discarded.
+  if (String(data.website || "").trim()) return json({ success: true });
 
   const name = String(data.name || "").trim();
   const email = String(data.email || "").trim();
@@ -33,15 +54,15 @@ export async function onRequestPost({ request, env }) {
   const message = String(data.message || "").trim();
 
   if (!name || !subject || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return json({ error: "Please complete all fields with a valid email address." }, 400);
+    return json({ error: "Please complete every field and enter a valid email address." }, 400);
   }
   if (name.length > 100 || email.length > 254 || subject.length > 150 || message.length > 5000) {
-    return json({ error: "One or more fields are too long." }, 400);
+    return json({ error: "One or more fields exceed the allowed length." }, 400);
   }
 
-  let response;
+  let delivery;
   try {
-    response = await fetch("https://api.resend.com/emails", {
+    delivery = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${env.RESEND_API_KEY}`,
@@ -56,9 +77,13 @@ export async function onRequestPost({ request, env }) {
       })
     });
   } catch {
-    return json({ error: "Email service is temporarily unavailable. Please try again later." }, 502);
+    return json({ error: "The email service could not be reached. Please try again later." }, 502);
   }
 
-  if (!response.ok) return json({ error: "Email delivery failed. Please try again later." }, 502);
+  if (!delivery.ok) {
+    // Do not expose provider response details or API configuration to visitors.
+    return json({ error: "Email delivery failed. Please try again later or email directly." }, 502);
+  }
+
   return json({ success: true });
 }
