@@ -473,6 +473,18 @@
     }
 }
 
+/* Restore the visible Certificates heading */
+.section-heading-standalone .section-heading-title {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Keep only the decorative background headings hidden */
+.section-heading-standalone .section-heading-bg {
+    display: none !important;
+}
+
 
 
 
