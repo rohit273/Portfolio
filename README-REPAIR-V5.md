@@ -27,6 +27,3 @@ The API code is included, but email delivery requires a verified sending domain 
 - Check desktop and mobile layouts at 320, 375, 430, 768, 1024, 1366, 1440, and 1920 CSS-pixel widths.
 - Check the menu, hero slider, all section links, CV link, project links, and contact form.
 - Run Chrome Lighthouse on both Mobile and Desktop. Real performance and email delivery cannot be certified from the source ZIP alone.
-
-
-See `DEPLOY-V7.md` for the V7 corrective deployment and contact-form configuration notes.
