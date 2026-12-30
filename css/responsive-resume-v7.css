@@ -251,27 +251,35 @@
         padding-right: 0 !important;
     }
 
-    #about-section .about-info li {
-        display: grid !important;
-        grid-template-columns: 38% minmax(0, 1fr);
-        column-gap: 12px;
-        align-items: start;
-        width: 100%;
-        margin-bottom: 14px !important;
-        line-height: 1.5;
-    }
+   
+/* About information: improve mobile alignment */
+#about-section .about-info li {
+    display: grid !important;
+    grid-template-columns: 32% minmax(0, 1fr) !important;
+    column-gap: 14px;
+    align-items: start;
+    width: 100%;
+    margin-bottom: 16px !important;
+    line-height: 1.5;
+    text-align: left !important;
+}
 
-    #about-section .about-info li span:first-child {
-        font-size: 0.95rem;
-        font-weight: 600;
-    }
+#about-section .about-info li span:first-child {
+    width: auto !important;
+    text-align: left !important;
+    font-size: 0.9rem !important;
+    font-weight: 600;
+}
 
-    #about-section .about-info li span:last-child {
-        min-width: 0;
-        font-size: 0.95rem;
-        overflow-wrap: anywhere;
-        word-break: normal;
-    }
+#about-section .about-info li span:last-child {
+    width: auto !important;
+    min-width: 0;
+    text-align: left !important;
+    font-size: 0.9rem !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+}
+
 
     /* PROJECT COUNTER AND CV BUTTON */
     #about-section .counter-wrap {
