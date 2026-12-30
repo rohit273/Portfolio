@@ -388,7 +388,7 @@ img, video, iframe, svg { max-width: 100%; }
 /* Align About Me heading with photo */
 @media (min-width: 992px) {
     #about-section .about-main-title {
-        margin-top: -25px !important;
+        margin-top: -40px !important;
     }
 }
 
