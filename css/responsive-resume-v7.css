@@ -480,3 +480,14 @@
         max-width: 400px;
     }
 }
+
+/* SOCIAL PLATFORMS - reduce unnecessary empty space */
+@media (min-width: 861px) {
+    #resume-section .resume-cards-row {
+        align-items: start !important;
+    }
+
+    #resume-section .resume-cards-column:first-child {
+        align-self: start !important;
+    }
+}
