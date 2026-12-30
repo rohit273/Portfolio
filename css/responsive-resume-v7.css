@@ -516,3 +516,27 @@
     margin-top: 22px !important;
     margin-bottom: 0 !important;
 }
+
+/* SOCIAL PLATFORMS - final alignment */
+@media (min-width: 861px) {
+
+    #resume-section .resume-card:has(.resume-social-links) {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    #resume-section .resume-card:has(.resume-social-links)
+    .resume-social-links {
+        display: grid !important;
+        grid-template-columns: repeat(5, 30px) !important;
+        gap: 10px 16px !important;
+        justify-content: start !important;
+    }
+
+    #resume-section .resume-card:has(.resume-social-links)
+    .resume-social-links + p {
+        margin-top: auto !important;
+        padding-top: 20px !important;
+        margin-bottom: 0 !important;
+    }
+}
