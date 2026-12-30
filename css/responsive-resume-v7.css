@@ -486,5 +486,47 @@
 }
 
 
+/* Certificates: one heading only */
+.certificates-heading {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 35px auto 25px !important;
+    padding: 0 12px !important;
+}
+
+.certificates-heading .section-heading-title {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    color: #fff !important;
+    font-size: clamp(32px, 4vw, 52px) !important;
+    line-height: 1.2 !important;
+    margin: 0 0 16px !important;
+}
+
+.certificates-heading > p {
+    margin: 0 auto !important;
+    line-height: 1.6 !important;
+}
+
+@media (max-width: 575.98px) {
+    .certificates-heading {
+        margin: 25px auto 18px !important;
+    }
+
+    .certificates-heading .section-heading-title {
+        font-size: 32px !important;
+    }
+
+    .certificates-heading > p {
+        font-size: 15px !important;
+    }
+}
+
+
+
 
 
