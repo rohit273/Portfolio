@@ -358,90 +358,94 @@
 }
 
 
+
 /* ==========================================
-   SERVICES & CERTIFICATES - FINAL V8
-   All screen sizes
+   SERVICES & CERTIFICATES - CLEAN RESPONSIVE
 ========================================== */
 
-/* Remove dark duplicate decorative headings */
-.section-heading-standalone .section-heading-bg {
-    display: none !important;
-}
-
-/* Consistent standalone heading layout */
+/* Section headings */
 .section-heading-standalone {
-    width: min(100% - 32px, 1100px);
-    margin: clamp(35px, 4vw, 55px) auto 18px !important;
-    padding: 0 !important;
-    text-align: center;
-}
-
-.section-heading-standalone .section-heading-title {
-    margin: 0 0 16px !important;
-    font-size: clamp(32px, 4vw, 52px) !important;
-    line-height: 1.2 !important;
-    color: #ffffff !important;
-}
-
-.section-heading-standalone > p {
-    margin: 0 auto !important;
-    padding: 0 12px;
-    font-size: clamp(15px, 1.5vw, 21px) !important;
-    line-height: 1.6 !important;
-}
-
-/* Remove unnecessary HTML line breaks after Services */
-.section-heading-standalone:has(#services-section) + br {
-    display: none !important;
-}
-
-/* Coming Soon spacing */
-.section-heading-standalone:has(#services-section) + br + br + p {
-    margin: 18px auto 35px !important;
-    padding: 0 12px;
-    text-align: center;
-    line-height: 1.5;
-}
-
-/* Certificates heading */
-.section-heading-standalone:has(#certificates-section) {
-    margin-top: 35px !important;
-    margin-bottom: 25px !important;
-}
-
-/* Certificate image container */
-.certificate {
-    width: min(100% - 30px, 1200px) !important;
-    height: auto !important;
-    margin: 20px auto !important;
-    padding: 12px !important;
+    width: min(1100px, calc(100% - 32px));
+    margin: 42px auto 20px !important;
+    padding: 0 12px !important;
     box-sizing: border-box;
     text-align: center;
 }
 
-.certificate img {
-    width: min(100%, 400px);
-    height: auto !important;
+.section-heading-standalone .section-heading-title {
+    display: block !important;
+    position: relative !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #fff !important;
+    font-size: clamp(32px, 4vw, 52px) !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    margin: 0 0 16px !important;
+}
+
+.section-heading-standalone .section-description {
+    max-width: 900px;
+    margin: 0 auto !important;
+    padding: 0 8px;
+    color: chocolate;
+    font-size: clamp(15px, 1.5vw, 21px) !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Services coming soon */
+.services-coming-soon {
+    margin: 18px auto 42px !important;
+    padding: 0 12px;
+    color: lightsteelblue;
+    font-size: clamp(17px, 2vw, 25px) !important;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* Certificates heading spacing */
+.certificates-heading {
+    margin-top: 38px !important;
+    margin-bottom: 26px !important;
+}
+
+/* Certificate gallery */
+.certificates-gallery {
+    width: min(1200px, calc(100% - 32px));
+    margin: 0 auto 45px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    align-items: center;
+    gap: 24px;
+    box-sizing: border-box;
+}
+
+.certificates-gallery img {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
     object-fit: contain;
-    margin: 8px;
+    margin: 0 auto;
 }
 
 /* Tablet */
-@media (max-width: 991.98px) {
-    .section-heading-standalone {
-        margin-top: 30px !important;
-    }
-
-    .section-heading-standalone:has(#certificates-section) {
-        margin-top: 25px !important;
+@media (min-width: 576px) and (max-width: 991.98px) {
+    .certificates-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
     }
 }
 
 /* Mobile */
 @media (max-width: 575.98px) {
     .section-heading-standalone {
-        width: calc(100% - 28px);
-        margin: 25px auto 15px !important;
+        width: calc(100% - 24px);
+        margin: 28px auto 16px !important;
     }
 
     .section-heading-standalone .section-heading-title {
@@ -449,97 +453,30 @@
         margin-bottom: 12px !important;
     }
 
-    .section-heading-standalone > p {
+    .section-heading-standalone .section-description {
         font-size: 15px !important;
         line-height: 1.55 !important;
-        padding: 0 5px;
     }
 
-    .section-heading-standalone:has(#certificates-section) {
-        margin-top: 25px !important;
-        margin-bottom: 18px !important;
+    .services-coming-soon {
+        margin: 15px auto 30px !important;
+        font-size: 18px !important;
     }
 
-    .certificate {
-        width: calc(100% - 20px) !important;
-        padding: 8px !important;
-        margin: 15px auto !important;
+    .certificates-heading {
+        margin-top: 28px !important;
+        margin-bottom: 20px !important;
     }
 
-    .certificate img {
+    .certificates-gallery {
+        width: calc(100% - 28px);
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+    .certificates-gallery img {
         width: 100%;
         max-width: 400px;
-        margin: 8px auto;
     }
 }
-
-/* Restore the visible Certificates heading */
-.section-heading-standalone .section-heading-title {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-}
-
-/* Keep only the decorative background headings hidden */
-.section-heading-standalone .section-heading-bg {
-    display: none !important;
-}
-
-
-/* Certificates: one heading only */
-.certificates-heading {
-    display: flex !important;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    margin: 35px auto 25px !important;
-    padding: 0 12px !important;
-}
-
-.certificates-heading .section-heading-title {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    position: relative !important;
-    color: #fff !important;
-    font-size: clamp(32px, 4vw, 52px) !important;
-    line-height: 1.2 !important;
-    margin: 0 0 16px !important;
-}
-
-.certificates-heading > p {
-    margin: 0 auto !important;
-    line-height: 1.6 !important;
-}
-
-@media (max-width: 575.98px) {
-    .certificates-heading {
-        margin: 25px auto 18px !important;
-    }
-
-    .certificates-heading .section-heading-title {
-        font-size: 32px !important;
-    }
-
-    .certificates-heading > p {
-        font-size: 15px !important;
-    }
-}
-/* Certificates quotation - normal weight and proper visibility */
-.certificates-heading > p {
-    font-weight: 400 !important;
-    font-size: clamp(15px, 1.5vw, 21px) !important;
-    line-height: 1.6 !important;
-    margin-top: 12px !important;
-    overflow: visible !important;
-    text-align: center !important;
-}
-
-.certificates-heading .section-heading-title {
-    font-weight: 700 !important;
-}
-
-
-
-
-
