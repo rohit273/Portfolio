@@ -497,3 +497,32 @@
         flex: 1 1 auto !important;
     }
 }
+/* SOCIAL PLATFORMS - 5 icons per row */
+#resume-section .resume-social-links {
+    display: grid !important;
+    grid-template-columns: repeat(5, 30px) !important;
+    gap: 14px 16px !important;
+    justify-content: start !important;
+    align-items: center !important;
+    margin-bottom: 0 !important;
+}
+
+#resume-section .resume-social-links span {
+    width: 30px !important;
+    height: 30px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+#resume-section .resume-social-links img {
+    width: 30px !important;
+    height: 30px !important;
+    object-fit: contain;
+}
+
+/* Quotation below both icon rows */
+#resume-section .resume-social-links + p {
+    margin-top: 22px !important;
+    margin-bottom: 0 !important;
+}
