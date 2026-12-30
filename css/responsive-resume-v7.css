@@ -525,6 +525,19 @@
         font-size: 15px !important;
     }
 }
+/* Certificates quotation - normal weight and proper visibility */
+.certificates-heading > p {
+    font-weight: 400 !important;
+    font-size: clamp(15px, 1.5vw, 21px) !important;
+    line-height: 1.6 !important;
+    margin-top: 12px !important;
+    overflow: visible !important;
+    text-align: center !important;
+}
+
+.certificates-heading .section-heading-title {
+    font-weight: 700 !important;
+}
 
 
 
