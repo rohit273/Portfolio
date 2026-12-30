@@ -481,13 +481,19 @@
     }
 }
 
-/* SOCIAL PLATFORMS - reduce unnecessary empty space */
+/* Fix empty space below Social Platforms card only */
 @media (min-width: 861px) {
     #resume-section .resume-cards-row {
-        align-items: start !important;
+        align-items: stretch !important;
     }
 
     #resume-section .resume-cards-column:first-child {
-        align-self: start !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    #resume-section .resume-cards-column:first-child
+    > .resume-card:last-child {
+        flex: 1 1 auto !important;
     }
 }
