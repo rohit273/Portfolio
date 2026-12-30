@@ -215,3 +215,97 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ==========================================
+   FINAL MOBILE FIX - ABOUT + RESUME
+========================================== */
+
+@media (max-width: 575.98px) {
+
+    /* ABOUT HEADING */
+    #about-section .about-main-title {
+        width: 100%;
+        margin: 20px 0 0 !important;
+        text-align: center !important;
+        font-size: 2rem !important;
+        line-height: 1.2 !important;
+    }
+
+    /* ABOUT QUOTATION */
+    #about-section .heading-section > p {
+        width: 100%;
+        margin: 15px auto 0 !important;
+        padding: 0 12px !important;
+        font-size: 1.15rem !important;
+        line-height: 1.5 !important;
+        text-align: center !important;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+    }
+
+    /* ABOUT PERSONAL INFORMATION */
+    #about-section .about-info {
+        width: 100%;
+        margin-top: 28px !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    #about-section .about-info li {
+        display: grid !important;
+        grid-template-columns: 38% minmax(0, 1fr);
+        column-gap: 12px;
+        align-items: start;
+        width: 100%;
+        margin-bottom: 14px !important;
+        line-height: 1.5;
+    }
+
+    #about-section .about-info li span:first-child {
+        font-size: 0.95rem;
+        font-weight: 600;
+    }
+
+    #about-section .about-info li span:last-child {
+        min-width: 0;
+        font-size: 0.95rem;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    /* PROJECT COUNTER AND CV BUTTON */
+    #about-section .counter-wrap {
+        margin-top: 28px !important;
+    }
+
+    /* REDUCE THE GAP AFTER COMPUTE CV */
+    #about-section {
+        padding-bottom: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    #resume-section {
+        padding-top: 18px !important;
+    }
+
+    /* RESUME HEADING */
+    #resume-section .heading-section h2.mb-4 {
+        margin-top: 8px !important;
+        margin-bottom: 12px !important;
+        font-size: 2rem !important;
+        line-height: 1.2 !important;
+        color: #ffffff !important;
+        opacity: 1 !important;
+    }
+
+    /* RESUME QUOTATION */
+    #resume-section .heading-section > p {
+        margin-top: 12px !important;
+        margin-bottom: 22px !important;
+        padding: 0 10px !important;
+        font-size: 0.95rem !important;
+        line-height: 1.55 !important;
+    }
+}
+
+
