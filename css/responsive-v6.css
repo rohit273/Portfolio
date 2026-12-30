@@ -1,19 +1,398 @@
-/* Resume cards: responsive layout for the six-card structure in index.html */
-#resume-section .resume-cards-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 30px;
-  row-gap: 0;
-  margin-left: 0;
-  margin-right: 0;
-  align-items: start;
+/* Portfolio responsive polish v6 — final heading, spacing, social grid and footer corrections.
+   Loaded after the original theme and earlier responsive styles. */
+:root {
+  --portfolio-accent: #ffbd39;
+  --portfolio-heading-gap: clamp(1.15rem, 2.4vw, 2rem);
 }
 
-#resume-section .resume-cards-column {
-  width: auto;
-  max-width: none;
-  flex: none;
+html { scroll-behavior: smooth; }
+body { overflow-x: clip; }
+img, video, iframe, svg { max-width: 100%; }
+
+/* Keep anchor destinations visible below the sticky navigation. */
+#home-section, #about-section, #resume-section, #services-section,
+#certificates-section, #skills-section, #project_des, #research-section,
+#blog-section, #contact-formbar {
+  scroll-margin-top: 86px;
+}
+
+/* Standard two-layer section headings:
+   H1 = subtle decorative word; H2 = readable white heading. */
+.heading-section {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  padding: clamp(1.25rem, 2.8vw, 2.25rem) 0 .5rem;
   min-width: 0;
+  overflow: visible;
+}
+.heading-section > h1.big {
+  position: absolute !important;
+  inset: 0 0 auto 0 !important;
+  z-index: 0 !important;
+  display: block;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 .15em;
+  font-size: clamp(2.8rem, 7vw, 6rem) !important;
+  font-weight: 900 !important;
+  line-height: 1.05 !important;
+  text-align: center !important;
+  opacity: .13 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+  transform: none !important;
+}
+.heading-section > h2.mb-4 {
+  position: relative !important;
+  z-index: 1 !important;
+  display: block;
+  width: 100%;
+  margin: clamp(1.05rem, 2vw, 1.65rem) 0 0 !important;
+  padding: 0 .2em;
+  color: #fff !important;
+  font-size: clamp(2rem, 4.7vw, 4.1rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.14 !important;
+  text-align: center !important;
+  opacity: 1 !important;
+  overflow-wrap: anywhere;
+}
+.heading-section > p {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 900px);
+  max-width: 900px;
+  margin: var(--portfolio-heading-gap) auto 0 !important;
+  padding: 0 12px;
+  font-size: clamp(1rem, 1.65vw, 1.35rem) !important;
+  line-height: 1.65 !important;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* About is a left-aligned two-column section, so retain its left alignment. */
+#about-section .heading-section {
+  align-items: flex-start;
+  text-align: left;
+}
+#about-section .heading-section > h1.big,
+#about-section .heading-section > h2.mb-4 {
+  text-align: left !important;
+}
+#about-section .heading-section > p {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0;
+  text-align: left;
+}
+
+/* Standardized headings for Services and Certificates, which were outside
+   the theme's .heading-section wrapper in the original HTML. */
+.section-heading-standalone {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: min(100% - 32px, 1100px);
+  margin: clamp(2.5rem, 5vw, 4rem) auto clamp(2rem, 4vw, 3rem);
+  padding: 1.6rem 0 .5rem;
+  text-align: center;
+}
+.section-heading-standalone .section-heading-bg {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 0;
+  margin: 0;
+  color: #fff;
+  opacity: .13;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  font-weight: 900;
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+}
+.section-heading-standalone .section-heading-title {
+  position: relative;
+  z-index: 1;
+  margin: 1rem 0 0;
+  color: #fff;
+  font-size: clamp(2rem, 4.7vw, 4.1rem);
+  font-weight: 800;
+  line-height: 1.14;
+}
+.section-heading-standalone > p {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: var(--portfolio-heading-gap) auto 0 !important;
+  padding: 0 12px;
+  font-size: clamp(1rem, 1.65vw, 1.35rem) !important;
+  line-height: 1.65;
+}
+
+/* About image: remove the original fixed 400x650px absolute positioning. */
+#about-section .img-about { position: relative; width: 100%; min-height: 0; }
+#about-section .img-about > .img {
+  position: relative !important;
+  inset: auto !important;
+  display: block;
+  width: 100% !important;
+  height: clamp(340px, 44vw, 560px) !important;
+  max-width: 100%;
+  margin: 0 auto !important;
+  background-position: center 25% !important;
+  background-size: cover !important;
+}
+
+/* More predictable vertical rhythm between major sections. */
+#resume-section, #skills-section, #blog-section,
+.ftco-project {
+  padding-top: clamp(3.75rem, 6vw, 5.5rem) !important;
+  padding-bottom: clamp(3.75rem, 6vw, 5.5rem) !important;
+}
+#contact-formbar { padding-top: clamp(3.75rem, 6vw, 5.5rem) !important; }
+#contact-formbar .row.justify-content-center { margin-bottom: clamp(1.5rem, 3vw, 2.5rem) !important; }
+
+/* Hero and footer social icons: exactly five icons per row on larger screens. */
+.ftco-footer-social {
+  display: grid !important;
+  grid-template-columns: repeat(5, 50px);
+  gap: 12px;
+  width: max-content;
+  max-width: 100%;
+  margin: 1.75rem 0 0 !important;
+  padding: 0 !important;
+  float: none !important;
+  align-items: center;
+  justify-items: center;
+}
+.ftco-footer-social > li {
+  display: block !important;
+  width: 50px !important;
+  height: 50px;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+.ftco-footer-social > li > a {
+  display: flex !important;
+  float: none !important;
+  align-items: center;
+  justify-content: center;
+  width: 50px !important;
+  height: 50px !important;
+  margin: 0 !important;
+}
+.ftco-footer-social > li > a img {
+  display: block;
+  width: 30px !important;
+  height: 30px !important;
+  object-fit: contain;
+}
+
+/* Footer is content-led: copyright follows the complete footer columns,
+   separated by a rule and with no oversized blank area underneath. */
+.ftco-footer {
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: clamp(3rem, 5vw, 4.25rem) 0 1.5rem !important;
+}
+.ftco-footer > .container { height: auto !important; }
+.ftco-footer > .container > .row.mb-5 {
+  height: auto !important;
+  margin-bottom: 0 !important;
+  row-gap: 2rem;
+}
+.ftco-footer .ftco-footer-widget { height: auto !important; margin-bottom: 0 !important; }
+.ftco-footer .copyright-row {
+  display: block;
+  height: auto !important;
+  margin: clamp(2rem, 4vw, 2.75rem) 0 0 !important;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid rgba(255,255,255,.16);
+}
+.ftco-footer .copyright-row p {
+  margin: 0 !important;
+  padding: 0 12px;
+  text-align: center;
+  line-height: 1.55;
+}
+.ftco-footer [style*="margin-left: -130px"] { margin-left: 0 !important; }
+.ftco-footer [style*="margin-top: 110px"] { margin-top: 1.5rem !important; }
+
+/* Avoid headings or paragraphs exceeding the viewport. */
+.heading-section, .section-heading-standalone,
+.ftco-section .container, .ftco-footer .container { min-width: 0; }
+.heading-section > p, .section-heading-standalone > p { overflow-wrap: anywhere; }
+
+@media (max-width: 991.98px) {
+  #about-section .img-about > .img {
+    width: min(100%, 520px) !important;
+    height: clamp(320px, 62vw, 460px) !important;
+  }
+  #about-section .heading-section { margin-top: 1rem; }
+  .ftco-footer .row.mb-5 { row-gap: 1.75rem; }
+}
+@media (max-width: 767.98px) {
+  .heading-section {
+    padding-top: 1.25rem;
+    padding-bottom: .25rem;
+  }
+  .heading-section > h1.big,
+  .section-heading-standalone .section-heading-bg {
+    font-size: clamp(2.5rem, 12vw, 4rem) !important;
+    line-height: 1.08;
+  }
+  .heading-section > h2.mb-4,
+  .section-heading-standalone .section-heading-title {
+    margin-top: 1.15rem !important;
+    font-size: clamp(1.9rem, 8vw, 3rem) !important;
+    line-height: 1.15 !important;
+  }
+  .heading-section > p,
+  .section-heading-standalone > p {
+    margin-top: 1.15rem !important;
+    font-size: clamp(.98rem, 4vw, 1.15rem) !important;
+    line-height: 1.6 !important;
+  }
+  #about-section .img-about > .img {
+    width: min(100%, 390px) !important;
+    height: clamp(280px, 90vw, 390px) !important;
+  }
+  #about-section .heading-section > h1.big,
+  #about-section .heading-section > h2.mb-4 { text-align: center !important; }
+  #about-section .heading-section { align-items: center; text-align: center; }
+  #about-section .heading-section > p { margin-left: auto !important; margin-right: auto !important; text-align: center; }
+  .ftco-footer-social {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 9px;
+    width: min(100%, 286px);
+  }
+  .ftco-footer-social > li,
+  .ftco-footer-social > li > a {
+    width: 100% !important;
+    max-width: 50px;
+    height: 46px !important;
+  }
+  .ftco-footer-social > li > a img {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  .ftco-footer .copyright-row { margin-top: 1.75rem !important; }
+}
+@media (max-width: 360px) {
+  .ftco-footer-social { gap: 6px; width: min(100%, 260px); }
+  .ftco-footer-social > li, .ftco-footer-social > li > a { height: 42px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* =========================================
+   ABOUT ME - V7 SPACING CORRECTION
+   ========================================= */
+
+/* Main About Me heading */
+#about-section .about-main-title {
+    display: block;
+    width: 100%;
+    margin: 1.5rem 0 0 !important;
+    padding: 0 !important;
+    color: #ffffff !important;
+    font-size: clamp(2.2rem, 4vw, 3.5rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    text-align: left !important;
+}
+
+/* Quotation below heading */
+#about-section .heading-section > p {
+    margin-top: 20px !important;
+    margin-bottom: 0 !important;
+    font-size: clamp(1.1rem, 1.8vw, 1.5rem) !important;
+    line-height: 1.6 !important;
+}
+
+/* Personal information */
+#about-section .about-info {
+    margin-top: 38px !important;
+    margin-bottom: 0 !important;
+}
+
+#about-section .about-info li {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+/* Projects accomplished and Compute CV */
+#about-section .counter-wrap {
+    margin-top: 38px !important;
+}
+
+#about-section .counter-wrap .mb-4 {
+    margin-bottom: 22px !important;
+}
+
+#about-section .counter-wrap .btn {
+    margin-top: 0 !important;
+}
+
+/* Desktop and laptop */
+@media (min-width: 992px) {
+    #about-section .about-main-title {
+        text-align: left !important;
+    }
+}
+
+/* Tablet and mobile */
+@media (max-width: 991.98px) {
+    #about-section .about-main-title {
+        margin-top: 25px !important;
+        text-align: center !important;
+    }
+
+    #about-section .about-info {
+        margin-top: 28px !important;
+    }
+
+    #about-section .counter-wrap {
+        margin-top: 28px !important;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+    #about-section .about-main-title {
+        font-size: 2rem !important;
+    }
+
+    #about-section .heading-section > p {
+        font-size: 1.05rem !important;
+    }
+
+    #about-section .about-info li {
+        margin-bottom: 10px;
+    }
+}
+
+/* Align About Me heading with photo */
+@media (min-width: 992px) {
+    #about-section .about-main-title {
+        margin-top: -35px !important;
+        transform: translateY(-8px);
+
+    }
+}
   padding-left: 0;
   padding-right: 0;
 }
@@ -41,3 +420,90 @@
   max-width: 100%;
   line-height: 1.35;
   overflow-wrap: anywhere;
+}
+
+#resume-section .resume-card p,
+#resume-section .resume-card span {
+  overflow-wrap: anywhere;
+}
+
+#resume-section .resume-card img {
+  max-width: 100%;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+#resume-section .resume-social-links,
+#resume-section .resume-skill-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  max-width: 100%;
+}
+
+#resume-section .resume-social-links a,
+#resume-section .resume-skill-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#resume-section .resume-social-links img,
+#resume-section .resume-skill-links img {
+  width: 30px;
+  height: 30px;
+}
+
+/* Tablets and smaller screens: stack the two columns for readable cards. */
+@media (max-width: 991.98px) {
+  #resume-section .resume-cards-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  #resume-section .resume-cards-column {
+    width: 100%;
+  }
+
+  #resume-section .resume-card {
+    margin-bottom: 24px;
+  }
+}
+
+/* Phones */
+@media (max-width: 575.98px) {
+  #resume-section .resume-card {
+    padding: 20px 16px;
+    margin-bottom: 20px;
+  }
+
+  #resume-section .resume-card-title {
+    margin-bottom: 16px;
+    font-size: 1.4rem;
+  }
+
+  #resume-section .resume-card h2 {
+    font-size: 1.25rem;
+  }
+
+  #resume-section .resume-card h3 {
+    font-size: 1.15rem;
+  }
+
+  #resume-section .resume-card h4 {
+    font-size: 1.05rem;
+  }
+
+  #resume-section .resume-card p,
+  #resume-section .resume-card span {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  #resume-section .resume-social-links,
+  #resume-section .resume-skill-links {
+    gap: 12px 15px;
+  }
+}
+
