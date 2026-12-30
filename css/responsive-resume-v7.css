@@ -359,46 +359,117 @@
 
 
 /* ==========================================
-   SERVICES & CERTIFICATES - SPACING
+   SERVICES & CERTIFICATES - FINAL V8
+   All screen sizes
 ========================================== */
 
-/* Services heading */
-.section-heading-standalone:has(#services-section) {
-    margin-bottom: 12px !important;
+/* Remove dark duplicate decorative headings */
+.section-heading-standalone .section-heading-bg {
+    display: none !important;
 }
 
-/* Coming Soon text */
+/* Consistent standalone heading layout */
+.section-heading-standalone {
+    width: min(100% - 32px, 1100px);
+    margin: clamp(35px, 4vw, 55px) auto 18px !important;
+    padding: 0 !important;
+    text-align: center;
+}
+
+.section-heading-standalone .section-heading-title {
+    margin: 0 0 16px !important;
+    font-size: clamp(32px, 4vw, 52px) !important;
+    line-height: 1.2 !important;
+    color: #ffffff !important;
+}
+
+.section-heading-standalone > p {
+    margin: 0 auto !important;
+    padding: 0 12px;
+    font-size: clamp(15px, 1.5vw, 21px) !important;
+    line-height: 1.6 !important;
+}
+
+/* Remove unnecessary HTML line breaks after Services */
+.section-heading-standalone:has(#services-section) + br {
+    display: none !important;
+}
+
+/* Coming Soon spacing */
 .section-heading-standalone:has(#services-section) + br + br + p {
-    margin-top: 12px !important;
-    margin-bottom: 0 !important;
+    margin: 18px auto 35px !important;
+    padding: 0 12px;
+    text-align: center;
+    line-height: 1.5;
 }
 
 /* Certificates heading */
 .section-heading-standalone:has(#certificates-section) {
-    margin-top: 30px !important;
+    margin-top: 35px !important;
+    margin-bottom: 25px !important;
 }
 
-/* Mobile adjustments */
+/* Certificate image container */
+.certificate {
+    width: min(100% - 30px, 1200px) !important;
+    height: auto !important;
+    margin: 20px auto !important;
+    padding: 12px !important;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.certificate img {
+    width: min(100%, 400px);
+    height: auto !important;
+    object-fit: contain;
+    margin: 8px;
+}
+
+/* Tablet */
+@media (max-width: 991.98px) {
+    .section-heading-standalone {
+        margin-top: 30px !important;
+    }
+
+    .section-heading-standalone:has(#certificates-section) {
+        margin-top: 25px !important;
+    }
+}
+
+/* Mobile */
 @media (max-width: 575.98px) {
     .section-heading-standalone {
         width: calc(100% - 28px);
-        padding-top: 20px;
-        padding-bottom: 8px;
+        margin: 25px auto 15px !important;
     }
 
     .section-heading-standalone .section-heading-title {
-        font-size: 2rem !important;
-        line-height: 1.2 !important;
+        font-size: 32px !important;
+        margin-bottom: 12px !important;
     }
 
     .section-heading-standalone > p {
         font-size: 15px !important;
         line-height: 1.55 !important;
-        padding: 0 8px;
+        padding: 0 5px;
     }
 
     .section-heading-standalone:has(#certificates-section) {
-        margin-top: 20px !important;
+        margin-top: 25px !important;
+        margin-bottom: 18px !important;
+    }
+
+    .certificate {
+        width: calc(100% - 20px) !important;
+        padding: 8px !important;
+        margin: 15px auto !important;
+    }
+
+    .certificate img {
+        width: 100%;
+        max-width: 400px;
+        margin: 8px auto;
     }
 }
 
