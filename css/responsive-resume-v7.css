@@ -316,4 +316,42 @@
     }
 }
 
+/* Mobile: final About-to-Resume spacing */
+@media (max-width: 575.98px) {
+
+    /* Reduce space after personal information */
+    #about-section .counter-wrap {
+        margin-top: 12px !important;
+        padding-top: 0 !important;
+    }
+
+    /* Keep counter and button aligned */
+    #about-section .counter-wrap .text {
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+    }
+
+    #about-section .counter-wrap .mb-4 {
+        margin-bottom: 14px !important;
+    }
+
+    /* Reduce space after Compute CV */
+    #about-section {
+        padding-bottom: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    #resume-section {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+    }
+
+    #resume-section > .container > .row.justify-content-center.pb-5 {
+        padding-bottom: 12px !important;
+        margin-bottom: 0 !important;
+    }
+}
+
+
+
 
