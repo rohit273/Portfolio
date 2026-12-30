@@ -536,7 +536,7 @@
     #resume-section .resume-card:has(.resume-social-links)
     .resume-social-links + p {
         margin-top: auto !important;
-        padding-top: 20px !important;
+        padding-top: 0 !important;
         margin-bottom: 0 !important;
     }
 }
