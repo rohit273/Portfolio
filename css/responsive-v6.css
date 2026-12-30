@@ -507,3 +507,7 @@ img, video, iframe, svg { max-width: 100%; }
   }
 }
 
+/* Resume section: keep only one visible heading */
+#resume .heading-section h1.big {
+    display: none !important;
+}
