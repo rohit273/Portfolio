@@ -1,402 +1,410 @@
-/* Portfolio V7: final visual corrections for headings, project/blog media and footer.
-   This stylesheet intentionally loads after responsive-v6.css. */
-
+/* Portfolio V7: corrective layer on top of V6. Keep the original visual identity. */
 :root {
-  --v7-accent: #ffbd39;
-  --v7-heading-muted: #8db6d2;
+  --portfolio-section-space: clamp(3.75rem, 6vw, 5.5rem);
+  --portfolio-heading-copy-gap: clamp(1.25rem, 2.1vw, 1.75rem);
+  --portfolio-content-gap: clamp(2.25rem, 4vw, 3.25rem);
 }
 
-/* Give every two-layer heading its own vertical space.
-   The decorative word is intentionally above (not behind) the readable title. */
+/* Predictable section rhythm and prevent accidental horizontal overflow. */
+html { scroll-padding-top: 5.5rem; }
+body { width: 100%; overflow-x: hidden; }
+.ftco-section,
+.portfolio-info-section { scroll-margin-top: 5.5rem; }
+#resume-section,
+#services-section,
+#certificates-section,
+#skills-section,
+#project_des,
+#research-section,
+#blog-section,
+#contact-formbar {
+  padding-top: var(--portfolio-section-space) !important;
+  padding-bottom: var(--portfolio-section-space) !important;
+}
+
+/* One consistent layered-heading system:
+   muted large word behind, readable white title in front, then subtitle. */
 .heading-section {
+  position: relative !important;
+  isolation: isolate;
   display: flex !important;
-  flex-direction: column !important;
+  flex-direction: column;
   align-items: center !important;
   justify-content: flex-start !important;
-  gap: 0 !important;
-  padding: clamp(2rem, 4vw, 3rem) 0 .75rem !important;
-  margin-bottom: clamp(1.5rem, 3vw, 2.25rem) !important;
   text-align: center !important;
-  overflow: visible !important;
+  min-width: 0;
+  padding: .25rem 0 .75rem !important;
+  margin: 0 auto !important;
 }
-
 .heading-section > h1.big {
-  position: relative !important;
-  inset: auto !important;
-  order: 0 !important;
-  display: block !important;
-  width: 100% !important;
-  margin: 0 0 .65rem !important;
-  padding: 0 .2rem !important;
-  transform: none !important;
-  font-size: clamp(2.3rem, 5.3vw, 4.4rem) !important;
-  line-height: 1.08 !important;
-  font-weight: 900 !important;
-  opacity: .28 !important;
-  color: var(--v7-heading-muted) !important;
-  text-align: center !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere !important;
-  pointer-events: none !important;
-}
-
-.heading-section > h2.mb-4 {
-  position: relative !important;
-  order: 1 !important;
-  z-index: 1 !important;
+  position: absolute !important;
+  inset: 0 0 auto !important;
+  z-index: 0 !important;
   display: block !important;
   width: 100% !important;
   margin: 0 !important;
-  padding: 0 .2rem !important;
-  color: #fff !important;
-  font-size: clamp(2rem, 4.1vw, 3.25rem) !important;
-  font-weight: 800 !important;
-  line-height: 1.16 !important;
+  padding: 0 .1em !important;
+  color: #738092 !important;
+  opacity: .17 !important;
+  font-size: clamp(2.8rem, 7vw, 5.7rem) !important;
+  font-weight: 900 !important;
+  line-height: 1.02 !important;
   text-align: center !important;
-  opacity: 1 !important;
-  overflow-wrap: anywhere !important;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
 }
-
-.heading-section > p {
-  order: 2 !important;
+.heading-section > h2.mb-4 {
   position: relative !important;
   z-index: 1 !important;
-  width: min(100%, 900px) !important;
-  max-width: 900px !important;
-  margin: clamp(1.4rem, 2.5vw, 2rem) auto 0 !important;
-  padding: 0 12px !important;
-  font-size: clamp(1rem, 1.45vw, 1.3rem) !important;
-  line-height: 1.7 !important;
+  width: 100% !important;
+  margin: .55rem 0 0 !important;
+  padding: 0 .15em !important;
+  color: #fff !important;
+  opacity: 1 !important;
+  font-size: clamp(2rem, 4.5vw, 3.8rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
   text-align: center !important;
-  overflow-wrap: anywhere !important;
+  overflow-wrap: anywhere;
+}
+.heading-section > p {
+  position: relative !important;
+  z-index: 1 !important;
+  width: min(100%, 920px) !important;
+  max-width: 920px !important;
+  margin: var(--portfolio-heading-copy-gap) auto 0 !important;
+  padding: 0 12px !important;
+  font-size: clamp(1rem, 1.55vw, 1.3rem) !important;
+  line-height: 1.65 !important;
+  text-align: center !important;
+  overflow-wrap: anywhere;
 }
 
-/* About uses a two-column layout; keep its heading aligned with the details. */
+/* About is intentionally left aligned on wide screens. Improve the muted
+   crimson background word so it remains visible without competing with title. */
 #about-section .heading-section {
   align-items: flex-start !important;
   text-align: left !important;
 }
-#about-section .heading-section > h1.big,
+#about-section .heading-section > h1.big {
+  color: #e11d48 !important;
+  opacity: .28 !important;
+  text-align: left !important;
+}
 #about-section .heading-section > h2.mb-4,
 #about-section .heading-section > p {
   text-align: left !important;
 }
-#about-section .heading-section > h1.big {
-  color: #e84b68 !important;
-  opacity: .48 !important;
-}
 #about-section .heading-section > p {
-  width: 100% !important;
   margin-left: 0 !important;
   margin-right: 0 !important;
   padding-left: 0 !important;
 }
-
-/* Give the decorative headings enough contrast without competing with titles. */
-#resume-section .heading-section > h1.big {
-  color: #e5a52e !important;
-  opacity: .34 !important;
+#about-section .img-about {
+  min-height: 0 !important;
+  height: auto !important;
 }
-#skills-section .heading-section > h1.big {
-  color: #ff9d28 !important;
-  opacity: .34 !important;
-}
-#project_des .heading-section > h1.big,
-.ftco-project .heading-section > h1.big,
-#blog-section .heading-section > h1.big {
-  color: #77bde7 !important;
-  opacity: .32 !important;
-}
-#contact-formbar .heading-section > h1.big {
-  color: #77bde7 !important;
-  opacity: .32 !important;
-}
-
-/* Featured projects subheading should follow the quote, not collide with it. */
-.heading-section > h5.mb-4 {
-  order: 3 !important;
-  position: relative !important;
-  z-index: 1 !important;
-  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0 !important;
-  font-size: clamp(1.7rem, 3vw, 2.5rem) !important;
-  line-height: 1.2 !important;
-  text-align: center !important;
-}
-
-/* Services and Certificates use a separate heading wrapper. */
-.section-heading-standalone {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  gap: 0 !important;
-  margin: clamp(3rem, 5vw, 4.5rem) auto clamp(2rem, 4vw, 3rem) !important;
-  padding: 1rem 0 .5rem !important;
-}
-.section-heading-standalone .section-heading-bg {
+#about-section .img-about > .img {
   position: relative !important;
   inset: auto !important;
   width: 100% !important;
-  margin: 0 0 .65rem !important;
-  transform: none !important;
-  color: #8db6d2 !important;
-  opacity: .32 !important;
-  font-size: clamp(2.3rem, 5.3vw, 4.4rem) !important;
-  line-height: 1.08 !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere !important;
-}
-.section-heading-standalone .section-heading-title {
-  margin: 0 !important;
-  color: #fff !important;
-  font-size: clamp(2rem, 4.1vw, 3.25rem) !important;
-  line-height: 1.16 !important;
-}
-.section-heading-standalone > p {
-  margin: 1.4rem auto 0 !important;
-  font-size: clamp(1rem, 1.45vw, 1.3rem) !important;
-  line-height: 1.7 !important;
+  height: clamp(340px, 42vw, 550px) !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  background-position: center 25% !important;
+  background-size: cover !important;
 }
 
-/* Project and blog cards: same width, same 16:9 image frame, consistent captions. */
-.portfolio-card-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: clamp(1.25rem, 2.8vw, 2.25rem) !important;
-  align-items: start !important;
-  width: 100% !important;
-  margin: 0 auto clamp(2rem, 4vw, 3rem) !important;
-  justify-content: stretch !important;
-}
-.portfolio-media-card {
+/* Standalone Services and Certificates headings use the same rhythm. */
+.section-heading-standalone {
+  position: relative !important;
+  isolation: isolate;
   display: flex !important;
-  flex-direction: column !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  height: auto !important;
-  margin: 0 !important;
-  border: 0 !important;
-}
-.portfolio-media-card > p {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: stretch !important;
-  gap: .75rem !important;
-  width: 100% !important;
-  height: auto !important;
-  margin: 0 !important;
-  color: #c8d8e5 !important;
-  font-size: clamp(.95rem, 1.2vw, 1.08rem) !important;
-  line-height: 1.5 !important;
+  flex-direction: column;
+  align-items: center !important;
+  width: min(100%, 1100px) !important;
+  margin: 0 auto var(--portfolio-content-gap) !important;
+  padding: .25rem 0 .5rem !important;
   text-align: center !important;
 }
-.portfolio-media-card > p > a {
-  position: relative !important;
-  display: block !important;
-  width: 100% !important;
-  aspect-ratio: 16 / 9 !important;
+.section-heading-standalone .section-heading-bg {
+  position: absolute !important;
+  inset: 0 0 auto !important;
+  z-index: 0 !important;
+  width: 100%;
+  margin: 0 !important;
+  color: #738092 !important;
+  opacity: .17 !important;
+  font-size: clamp(2.8rem, 7vw, 5.7rem) !important;
+  font-weight: 900 !important;
+  line-height: 1.02 !important;
+  text-align: center;
+  white-space: nowrap;
   overflow: hidden;
-  border-radius: 8px;
-  background: #101010;
+  pointer-events: none;
 }
-.portfolio-media-card img {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: contain !important;
-  object-position: center !important;
-  border-radius: 8px;
-  transition: transform .25s ease;
+.section-heading-standalone .section-heading-title {
+  position: relative !important;
+  z-index: 1 !important;
+  margin: .55rem 0 0 !important;
+  padding: 0 .15em !important;
+  color: #fff !important;
+  font-size: clamp(2rem, 4.5vw, 3.8rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
 }
-.portfolio-media-card > p > a:hover img {
-  transform: scale(1.025);
+.section-heading-standalone > p {
+  position: relative !important;
+  z-index: 1 !important;
+  max-width: 920px !important;
+  margin: var(--portfolio-heading-copy-gap) auto 0 !important;
+  padding: 0 12px !important;
+  font-size: clamp(1rem, 1.55vw, 1.3rem) !important;
+  line-height: 1.65 !important;
+  overflow-wrap: anywhere;
 }
-
-/* Certificates should show the full certificate, not crop its text. */
-.certificate-grid {
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: clamp(.8rem, 2vw, 1.5rem) !important;
-  width: min(100% - 32px, 1200px) !important;
+.section-coming-soon {
   margin: 0 auto !important;
-  align-items: center !important;
-}
-.certificate-grid .certificate-item {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-}
-.certificate-grid img {
-  display: block !important;
-  width: 100% !important;
-  height: clamp(150px, 18vw, 230px) !important;
-  max-width: 100% !important;
-  object-fit: contain !important;
-  background: #f4f4f4;
-  border-radius: 6px;
+  padding: 0 12px;
+  color: #b9cbe0;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.6;
+  text-align: center;
 }
 
-/* Footer: content first, copyright pinned to the bottom of a content-led footer. */
-.ftco-footer {
-  display: flex !important;
-  flex-direction: column !important;
+/* Remove fixed heights and manually inserted gaps from resume cards. */
+#resume-section .resume-wrap {
   height: auto !important;
-  min-height: 420px !important;
+  min-height: 0 !important;
+  margin-bottom: 1.5rem !important;
+}
+#resume-section .resume-wrap > h1,
+#resume-section .resume-wrap > .Resume-Title {
+  display: block;
+  margin: 0 0 1.25rem !important;
+  line-height: 1.2 !important;
+}
+#resume-section .resume-wrap p { line-height: 1.65; }
+#resume-section .resume-wrap h2,
+#resume-section .resume-wrap h3,
+#resume-section .resume-wrap h4 { line-height: 1.35; }
+
+/* Featured projects and blogs: consistent card widths and image frames.
+   Images stay contained (not cropped) so screenshots/artwork remain intact. */
+.ftco-project .container > .row[style*="justify-content: center"] {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(1.25rem, 2.4vw, 2rem);
+  margin: 0 auto !important;
+}
+.ftco-project .container > .row[style*="justify-content: center"] > div[style*="width: 550px"],
+.ftco-project .container > .row[style*="justify-content: center"] > div[style*="width: 540px"] {
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-width: 0;
   margin: 0 !important;
-  padding: clamp(3rem, 5vw, 4rem) 0 1.5rem !important;
+  padding: 0 !important;
 }
-.ftco-footer > .container {
+.ftco-project .container > .row[style*="justify-content: center"] > div[style*="width: 550px"] p,
+.ftco-project .container > .row[style*="justify-content: center"] > div[style*="width: 540px"] p {
+  margin: 0 !important;
+  padding: 0 0 .35rem;
+  font-size: clamp(.9rem, 1.1vw, 1.05rem);
+  line-height: 1.5;
+  text-align: center;
+}
+.ftco-project .container > .row[style*="justify-content: center"] > div[style*="width: 550px"] img,
+.ftco-project .container > .row[style*="justify-content: center"] > div[style*="width: 540px"] img {
+  display: block;
+  width: 100% !important;
+  height: clamp(190px, 24vw, 320px) !important;
+  aspect-ratio: 16 / 9;
+  object-fit: contain !important;
+  margin: 0 auto .75rem !important;
+  background: #080808;
+}
+.ftco-project .container > .row[style*="justify-content: center"] > br,
+.ftco-project .container > br { display: none !important; }
+#services-section, #certificates-section { margin-top: 0 !important; margin-bottom: 0 !important; }
+#research-section .container > .row[style*="justify-content: center"] {
   display: flex !important;
-  flex: 1 0 auto !important;
-  flex-direction: column !important;
-  width: min(100% - 32px, 1200px) !important;
-  min-height: 360px !important;
-  height: auto !important;
+  justify-content: center !important;
+  text-align: center;
 }
-.ftco-footer > .container > .footer-columns {
-  flex: 1 0 auto !important;
-  height: auto !important;
-  margin: 0 0 1.5rem !important;
-  row-gap: 2rem !important;
+
+/* The featured-project subheading should not overpower the main title. */
+#project_des .heading-section h5,
+.ftco-project .heading-section h5 {
+  margin: 1.75rem 0 0 !important;
+  font-size: clamp(1.65rem, 3vw, 2.6rem) !important;
+  line-height: 1.2 !important;
 }
+
+/* Footer is content-led. Copyright follows the three footer columns, never
+   positioned with a fixed height or absolute offset. */
+.ftco-footer {
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: clamp(2.75rem, 5vw, 4rem) 0 1.5rem !important;
+}
+.ftco-footer > .container,
+.ftco-footer .row,
 .ftco-footer .ftco-footer-widget {
   height: auto !important;
+  min-height: 0 !important;
+}
+.ftco-footer .row.mb-5 {
   margin-bottom: 0 !important;
+  row-gap: 2rem;
 }
-.ftco-footer .footer-bottom {
-  flex: 0 0 auto !important;
+.ftco-footer .ftco-footer-widget { margin-bottom: 0 !important; }
+.ftco-footer .copyright-row {
   display: block !important;
-  height: auto !important;
-  margin: auto 0 0 !important;
+  clear: both;
+  width: 100%;
+  margin: clamp(2rem, 4vw, 3rem) 0 0 !important;
   padding: 1.25rem 0 0 !important;
-  border-top: 1px solid rgba(255,255,255,.18) !important;
+  border-top: 1px solid rgba(255,255,255,.16);
 }
-.ftco-footer .copyright-text {
+.ftco-footer .copyright-row p {
   margin: 0 !important;
-  padding: 0 12px !important;
+  padding: 0 12px 8px !important;
   text-align: center !important;
   line-height: 1.55 !important;
 }
-.ftco-footer [style*="margin-left: -130px"] {
-  margin-left: 0 !important;
-}
-.ftco-footer-social,
-.footer-social-grid {
+.ftco-footer [style*="margin-left: -130px"] { margin-left: 0 !important; }
+
+/* Contact form status remains readable and does not expand the form oddly. */
+#contact-formbar .form-status { margin: 0 0 1rem; line-height: 1.5; }
+#contact-formbar .form-status:empty { display: none; }
+#contact-formbar .form-status.error { color: #ff8d98; }
+#contact-formbar .form-status.success { color: #70e0a0; }
+#contact-formbar .contact-form { width: 100%; max-width: 100%; }
+#contact-formbar .contact-form input,
+#contact-formbar .contact-form textarea { width: 100%; max-width: 100%; }
+
+/* Five icons per row at every viewport, with comfortable touch targets. */
+#home-section .ftco-footer-social,
+.ftco-footer .ftco-footer-social {
   display: grid !important;
-  grid-template-columns: repeat(5, 48px) !important;
+  grid-template-columns: repeat(5, 46px) !important;
+  grid-auto-rows: 46px;
   gap: 10px !important;
   width: max-content !important;
-  max-width: 100% !important;
-  margin: 1.5rem 0 0 !important;
+  max-width: 100%;
+  margin: 1.75rem 0 0 !important;
   padding: 0 !important;
   float: none !important;
-  align-items: center !important;
-  justify-items: center !important;
+  align-items: center;
+  justify-items: center;
 }
-.ftco-footer-social > li {
-  display: block !important;
-  width: 48px !important;
-  height: 48px !important;
+#home-section .ftco-footer-social > li,
+.ftco-footer .ftco-footer-social > li {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 46px !important;
+  height: 46px !important;
   margin: 0 !important;
   padding: 0 !important;
-  list-style: none !important;
 }
-.ftco-footer-social > li > a {
+#home-section .ftco-footer-social > li > a,
+.ftco-footer .ftco-footer-social > li > a {
   display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 48px !important;
-  height: 48px !important;
+  align-items: center;
+  justify-content: center;
+  width: 46px !important;
+  height: 46px !important;
   margin: 0 !important;
 }
-.ftco-footer-social > li > a img {
-  display: block !important;
+#home-section .ftco-footer-social img,
+.ftco-footer .ftco-footer-social img {
+  display: block;
   width: 30px !important;
   height: 30px !important;
-  object-fit: contain !important;
+  object-fit: contain;
 }
 
+@media (max-width: 991.98px) {
+  #about-section .heading-section { align-items: center !important; text-align: center !important; }
+  #about-section .heading-section > h1.big,
+  #about-section .heading-section > h2.mb-4,
+  #about-section .heading-section > p { text-align: center !important; }
+  #about-section .heading-section > p { margin-left: auto !important; margin-right: auto !important; }
+  #about-section .img-about > .img {
+    width: min(100%, 520px) !important;
+    height: clamp(320px, 62vw, 460px) !important;
+  }
+  .ftco-footer .row.mb-5 { row-gap: 1.75rem; }
+}
 @media (max-width: 767.98px) {
-  .heading-section {
-    padding: 1.75rem 0 .5rem !important;
-    margin-bottom: 1.25rem !important;
+  #resume-section,
+  #services-section,
+  #certificates-section,
+  #skills-section,
+  #project_des,
+  #research-section,
+  #blog-section,
+  #contact-formbar {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
   }
   .heading-section > h1.big,
   .section-heading-standalone .section-heading-bg {
-    font-size: clamp(2.1rem, 9vw, 3.4rem) !important;
-    line-height: 1.1 !important;
+    font-size: clamp(2.35rem, 11vw, 3.8rem) !important;
+    line-height: 1.05 !important;
   }
   .heading-section > h2.mb-4,
   .section-heading-standalone .section-heading-title {
-    font-size: clamp(1.8rem, 7vw, 2.65rem) !important;
+    margin-top: .65rem !important;
+    font-size: clamp(1.85rem, 8vw, 2.8rem) !important;
+    line-height: 1.15 !important;
   }
   .heading-section > p,
   .section-heading-standalone > p {
-    margin-top: 1.15rem !important;
+    margin-top: 1.25rem !important;
     font-size: clamp(.98rem, 4vw, 1.12rem) !important;
+    line-height: 1.6 !important;
   }
-  #about-section .heading-section {
-    align-items: center !important;
-    text-align: center !important;
+  .section-heading-standalone { margin-bottom: 2rem !important; }
+  .ftco-project .container > .row[style*="justify-content: center"] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
   }
-  #about-section .heading-section > h1.big,
-  #about-section .heading-section > h2.mb-4,
-  #about-section .heading-section > p {
-    text-align: center !important;
-  }
-  #about-section .heading-section > p {
-    margin-left: auto !important;
-    margin-right: auto !important;
-    padding: 0 12px !important;
-  }
-  .portfolio-card-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 1.5rem !important;
-    margin-bottom: 2rem !important;
-  }
-  .certificate-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-  .ftco-footer {
-    min-height: 0 !important;
-    padding: 3rem 0 1.25rem !important;
-  }
-  .ftco-footer > .container {
-    min-height: 0 !important;
-  }
-  .ftco-footer > .container > .footer-columns {
-    margin-bottom: 1.5rem !important;
-  }
-  .ftco-footer .footer-bottom {
-    margin-top: 1.5rem !important;
-  }
-  .ftco-footer-social,
-  .footer-social-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-    width: min(100%, 280px) !important;
+  #home-section .ftco-footer-social,
+  .ftco-footer .ftco-footer-social {
+    grid-template-columns: repeat(5, 42px) !important;
+    grid-auto-rows: 42px;
     gap: 8px !important;
   }
-  .ftco-footer-social > li,
-  .ftco-footer-social > li > a {
-    width: 100% !important;
-    max-width: 48px !important;
-    height: 46px !important;
+  #home-section .ftco-footer-social > li,
+  .ftco-footer .ftco-footer-social > li,
+  #home-section .ftco-footer-social > li > a,
+  .ftco-footer .ftco-footer-social > li > a {
+    width: 42px !important;
+    height: 42px !important;
+  }
+  #home-section .ftco-footer-social img,
+  .ftco-footer .ftco-footer-social img {
+    width: 27px !important;
+    height: 27px !important;
   }
 }
-
-@media (max-width: 360px) {
-  .certificate-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
+@media (max-width: 420px) {
+  .heading-section > h1.big,
+  .section-heading-standalone .section-heading-bg {
+    font-size: clamp(2.1rem, 10.5vw, 2.8rem) !important;
   }
-  .ftco-footer-social,
-  .footer-social-grid {
-    width: min(100%, 255px) !important;
-    gap: 6px !important;
+  .ftco-project .container > .row[style*="justify-content: center"] > div img {
+    height: clamp(190px, 55vw, 260px) !important;
+    aspect-ratio: 4 / 3;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .portfolio-media-card img { transition: none !important; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

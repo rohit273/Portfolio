@@ -1,25 +1,30 @@
-# Portfolio V7 — visual layout repair
+# Portfolio V7 — deployment and verification
 
-This update is based on the V6 Cloudflare Pages source package.
+V7 is a corrective update to the supplied V6 source. It preserves the existing portfolio content and visual identity while fixing section structure, heading layers, spacing, project/blog cards, navigation anchors, and the project counter.
 
-## Included corrections
-- Section headings are now stacked with a clear gap: decorative heading first, readable white title second.
-- The About decorative heading has stronger contrast on the black background.
-- Projects and Blogs use consistent two-column desktop grids and one-column mobile grids.
-- All project/blog thumbnails use a uniform 16:9 frame with `object-fit: contain`, so source image dimensions no longer produce uneven cards.
-- Certificates use a responsive three-column/two-column/one-column grid and preserve the full certificate image.
-- Footer uses a content-led flex layout; copyright is pushed to the bottom after the footer columns.
-- Footer social icons remain arranged five per row (two rows for ten icons).
-- The existing `/api/contact` endpoint and `functions/api/contact.js` are preserved.
+## Cloudflare Pages settings
+- Framework preset: None
+- Build command: leave blank
+- Build output directory: `.`
+- Production branch: `main`
+- Deploy the contents of `Portfolio-main` (including the `functions` folder) to the repository root.
 
-## Deploy
-1. Extract this ZIP.
-2. Upload the contents of `Portfolio-main/` to the existing GitHub repository root (do not upload the outer folder itself).
-3. Commit and push to the `main` branch.
-4. Wait for the Cloudflare Pages production deployment to finish.
-5. Hard-refresh the site (`Ctrl+Shift+R`) or test in a private window to avoid cached CSS.
+## Contact form requirement
+The contact form uses the Pages Function at `functions/api/contact.js`. For delivery to work, configure the following in Cloudflare Pages:
+1. Open the project in Cloudflare.
+2. Go to Settings → Variables and Secrets.
+3. Add the encrypted secret `RESEND_API_KEY`.
+4. Use the API key from the verified Resend account.
+5. Ensure `contact@rohitray.com.np` is verified as a sender in Resend (or update the `from` address in `functions/api/contact.js` to a verified sender).
+6. Redeploy after adding or changing the secret.
 
-## Notes
-- The contact form still requires the `RESEND_API_KEY` secret in Cloudflare Pages.
-- Verify the email sender domain with Resend before testing real delivery.
-- The visual checks here are source-level checks; verify desktop, tablet, and phone browsers after deployment.
+Without this secret and a verified sender, the form will correctly show that the contact service is not configured. This cannot be fixed by changing CSS or the static ZIP alone.
+
+## After deployment
+- Wait for the Cloudflare Pages deployment to finish.
+- Open the deployed URL in a private/incognito window.
+- Hard refresh with Ctrl+Shift+R.
+- Check navigation links: About, Resume, Services, Certificates, Skills, Projects, Paper, Blogs, Contact.
+- Test at 375px, 768px, 1366px, and 1920px viewport widths.
+- Submit a test contact form only after the Resend secret and sender domain are configured.
+- Check the project counter, project/blog image grids, and copyright row.
