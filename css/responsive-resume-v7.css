@@ -517,11 +517,17 @@
     margin-bottom: 0 !important;
 }
 
-/* SOCIAL PLATFORMS - balanced icon and quotation spacing */
+/* SOCIAL PLATFORMS - compact balanced card */
 @media (min-width: 861px) {
+    #resume-section .resume-card:has(.resume-social-links) {
+        height: auto !important;
+        min-height: 0 !important;
+        padding-bottom: 26px !important;
+    }
+
     #resume-section .resume-card:has(.resume-social-links)
     .resume-social-links + p {
-        margin-top: 50px !important;
+        margin-top: 24px !important;
         padding-top: 0 !important;
         margin-bottom: 0 !important;
     }
