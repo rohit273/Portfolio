@@ -519,9 +519,4 @@
         padding-top: calc(clamp(3.75rem, 6vw, 5.5rem) - 105px) !important;
     }
 }
-/* Desktop - final spacing after Compute CV */
-@media (min-width: 992px) {
-    #resume-section {
-        padding-top: 85px !important;
-    }
-}
+
