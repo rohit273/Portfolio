@@ -521,11 +521,11 @@
 
 /* SERVICES - balanced section spacing */
 .section-heading-standalone:not(.certificates-heading) {
-    margin-top: 8px !important;
+    margin-top: 2px !important;
 }
 
 .services-coming-soon {
-    margin-bottom: 50px !important;
+    margin-bottom: 20px !important;
 }
 
 
