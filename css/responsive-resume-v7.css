@@ -519,9 +519,17 @@
 
 /* SOCIAL PLATFORMS - compact balanced card */
 @media (min-width: 861px) {
+
+    #resume-section .resume-cards-column:has(.resume-social-links) {
+        align-items: flex-start !important;
+    }
+
     #resume-section .resume-card:has(.resume-social-links) {
         height: auto !important;
         min-height: 0 !important;
+        max-height: none !important;
+        flex: 0 0 auto !important;
+        align-self: flex-start !important;
         padding-bottom: 26px !important;
     }
 
