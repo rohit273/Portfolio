@@ -516,6 +516,6 @@
 /* DESKTOP - balanced gap after Compute CV */
 @media (min-width: 992px) {
     #resume-section {
-        padding-top: calc(clamp(3.75rem, 6vw, 5.5rem) - 35px) !important;
+        padding-top: calc(clamp(3.75rem, 6vw, 5.5rem) - 55px) !important;
     }
 }
