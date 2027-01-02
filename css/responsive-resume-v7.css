@@ -519,9 +519,13 @@
         padding-top: calc(clamp(3.75rem, 6vw, 5.5rem) - 120px) !important;
     }
 
-/* SERVICES - spacing before Certificates */
+/* SERVICES - balanced section spacing */
+.section-heading-standalone:not(.certificates-heading) {
+    margin-top: 22px !important;
+}
+
 .services-coming-soon {
     margin-bottom: 15px !important;
-}}
+}
 
 
