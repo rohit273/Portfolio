@@ -519,20 +519,22 @@
         padding-top: calc(clamp(3.75rem, 6vw, 5.5rem) - 120px) !important;
     }
 }
-/* SERVICES - balanced vertical spacing */
+/* SERVICES - final spacing balance */
 .section-heading-standalone:not(.certificates-heading) {
-    margin-top: 18px !important;
-    margin-bottom: 8px !important;
+    margin-top: 8px !important;
+    margin-bottom: 0 !important;
 }
 
 .section-heading-standalone:not(.certificates-heading) > p {
-    margin-bottom: 8px !important;
+    margin-bottom: 0 !important;
 }
 
 .services-coming-soon {
-    margin: 8px auto 12px !important;
+    display: block !important;
+    width: 100%;
+    text-align: center !important;
+    margin: 12px auto !important;
     padding: 0 12px;
-    text-align: center;
 }
 
 .certificates-heading {
